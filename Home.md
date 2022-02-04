@@ -1,1 +1,1 @@
-Welcome to the flights-storage wiki!
+Tutaj znajduje się dokumentacja projektu `flights-storage`. Zapraszam.
