@@ -1,3 +1,29 @@
+# flights-storage
+Technologie użyte w projekcie:
+1. Baza danych:
+    - Użyta w projekcie baza danych to Postgres. [Opis bazy z dokumentacji znajduję się na samym dole]. 
+    - Schemat bazy danych jesy skonfigurowany w kodzie [link](https://github.com/WikF/flights-storage/blob/main/db_utils/create_tables.py) i odpalany za pomocą klienta posgtresql w pythonie. 
+2. Źródła danych (API)
+API dla statusów lotów: 
+Źródłem danych jest API KLM flights API [link](https://developer.airfranceklm.com/documentations/api/A000042). 
+Dane z API pobierane są korzystając z biblioteki requests. [Opis na samym dole].
+Przykładowadowe zapytanie: 
+`curl -X GET "https://api.airfranceklm.com/opendata/flightstatus?startRange=2023-01-13T17:51:15Z&endRange=2023-01-20T17:51:18Z" -H "Accept-Language:en-GB" -H "Accept:application/hal+json" -H "Api-Key:****"`
+
+API pogodowe:
+W celu pobrania danych historyczny użyłem API weather bit, które pozwala pobrać pogodę dla danej lokalizacji w określonym czasie [link](https://www.weatherbit.io/api/weather-history-hourly)
+W celu pobrania danych bieżących zdywersyfikowałem źródła dancyh ze względu na limity zapytań do API. 
+Korzystam z weatherbit [link](https://weather.visualcrossing.com/)
+
+3. Skrypty do pobrania danych. 
+-   Aby pobrać dane pogodowe dla poszczególnych lotó stworzyłem pośrednią tabele w bazie danych która zawiera pogodę tylko dla danej lokalizacji oraz godziny. 
+5. ML model - model uczenia maszynowego, przyjmujący za parametry dane lotnicze i dane pogodowe i zwracający status lotu.
+Model został zbudowany przy użyciu PostgresML, rozszerzenia bazy danych postgres zbudowanego z użyciem języka Rust. Pozwala on tworzenie oraz trenowanie modeli uczenia maszynowego korzystając z języka SQL. Transformacje danych oraz model jest trenowany tutaj: https://github.com/WikF/flights-storage/blob/main/db_utils/model.py
+
+
+
+
+
 **Technology used in the project:**
 
 **Python** 
