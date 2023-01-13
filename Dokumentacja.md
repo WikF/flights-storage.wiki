@@ -1,5 +1,4 @@
 # flights-storage
-Technologie użyte w projekcie:
 Projekt powstał w języku Python (referencja z dokumentacji na samym dole). 
 1. Baza danych:
     - Użyta w projekcie baza danych to Postgres. [Opis bazy z dokumentacji znajduję się na samym dole]. 
@@ -17,7 +16,9 @@ W celu pobrania danych bieżących zdywersyfikowałem źródła dancyh ze wzglę
 Korzystam z weatherbit [link](https://weather.visualcrossing.com/)
 
 3. Skrypty do pobrania danych. 
--   Aby pobrać dane pogodowe dla poszczególnych lotó stworzyłem pośrednią tabele w bazie danych która zawiera pogodę tylko dla danej lokalizacji oraz godziny. 
+-   Aby pobrać dane pogodowe dla poszczególnych lotów stworzyłem pośrednią tabele w bazie danych która zawiera pogodę tylko dla danej lokalizacji oraz godziny. 
+Pobieranie danych pogodowych do bazy odbywa się przy użyciu funkcji z modułu weather_utils.py https://github.com/WikF/flights-storage/blob/main/weather_utils.py
+
 5. ML model - model uczenia maszynowego, przyjmujący za parametry dane lotnicze i dane pogodowe i zwracający status lotu.
 Model został zbudowany przy użyciu PostgresML, rozszerzenia bazy danych postgres zbudowanego z użyciem języka Rust. Pozwala on tworzenie oraz trenowanie modeli uczenia maszynowego korzystając z języka SQL. Transformacje danych oraz model jest trenowany tutaj: https://github.com/WikF/flights-storage/blob/main/db_utils/model.py
 
