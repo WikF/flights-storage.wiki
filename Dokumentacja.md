@@ -1,5 +1,6 @@
 # flights-storage
 Technologie użyte w projekcie:
+Projekt powstał w języku Python (referencja z dokumentacji na samym dole). 
 1. Baza danych:
     - Użyta w projekcie baza danych to Postgres. [Opis bazy z dokumentacji znajduję się na samym dole]. 
     - Schemat bazy danych jesy skonfigurowany w kodzie [link](https://github.com/WikF/flights-storage/blob/main/db_utils/create_tables.py) i odpalany za pomocą klienta posgtresql w pythonie. 
