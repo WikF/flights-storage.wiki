@@ -25,3 +25,11 @@ Requests is a HTTP library for the Python programming language. The goal of the 
 
 **PostgreSQL**
 PostgreSQL, also known as Postgres, is a free and open-source relational database management system emphasizing extensibility and SQL compliance. It was originally named POSTGRES, referring to its origins as a successor to the Ingres database developed at the University of California, Berkeley. [Wikipedia](https://en.wikipedia.org/wiki/PostgreSQL)
+
+Funkcjonalności: 
+
+Flight fetcher
+Moduł korzystający z biblioteki requests, który pobiera z API KLM 
+Weather fetcher
+Saving to db
+Training model
